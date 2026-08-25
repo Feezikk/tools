@@ -276,6 +276,11 @@
       height: auto;
       overflow: hidden; 
     }
+	  .fence {
+  fill: var(--card-bg);
+  stroke: var(--mtn-front);
+  transition: fill 1.5s ease, stroke 1.5s ease;
+}
 
     .celestial-orb {
       fill: var(--sky-orb);
@@ -648,31 +653,55 @@
     <p class="tagline">Our cozy herd of tools has migrated! Trot across the digital fence to find your favorite llama tools grazing in their new home.</p>
     
     <div class="divider">
-      <svg class="mountain-divider" viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <clipPath id="horizon-clip">
-            <rect x="0" y="0" width="320" height="50" />
-          </clipPath>
-          <mask id="moon-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="320" height="60">
-            <rect x="0" y="0" width="320" height="60" fill="white" />
-            <circle class="moon-cutout" cx="160" cy="30" r="10" fill="black" />
-          </mask>
-        </defs>
+     <svg class="mountain-divider" viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="horizon-clip">
+      <rect x="0" y="0" width="320" height="50" />
+    </clipPath>
+    <mask id="moon-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="320" height="60">
+      <rect x="0" y="0" width="320" height="60" fill="white" />
+      <circle class="moon-cutout" cx="160" cy="30" r="10" fill="black" />
+    </mask>
+  </defs>
 
-        <g clip-path="url(#horizon-clip)">
-          <circle class="celestial-orb" cx="160" cy="30" r="10" mask="url(#moon-mask)" />
-        </g>
+  <g clip-path="url(#horizon-clip)">
+    <circle class="celestial-orb" cx="160" cy="30" r="10" mask="url(#moon-mask)" />
+  </g>
 
-        <g id="cloud-layer-back"></g>
+  <g id="cloud-layer-back"></g>
 
-        <path class="mtn-back" d="M 30 50 L 80 16 L 130 50 L 190 12 L 250 50 Z" />
+  <path class="mtn-back" d="M 30 50 L 80 16 L 130 50 L 190 12 L 250 50 Z" />
 
-        <path class="mtn-front" d="M 50 50 L 105 32 L 150 50 L 210 26 L 275 50 Z" />
+  <path class="mtn-front" d="M 50 50 L 105 32 L 150 50 L 210 26 L 275 50 Z" />
 
-        <g id="cloud-layer-front"></g>
+  <g id="cloud-layer-front"></g>
 
-        <line class="mtn-line" x1="0" y1="50" x2="320" y2="50" stroke-width="2" stroke-linecap="round" />
-      </svg>
+  <!-- Picket Fence -->
+  <g class="fence" stroke-width="1" stroke-linejoin="round">
+    <line x1="0" y1="41" x2="320" y2="41" stroke-width="1.2" />
+    <line x1="0" y1="47" x2="320" y2="47" stroke-width="1.2" />
+    <path d="
+      M 5 50 V 38 L 8 34 L 11 38 V 50 Z
+      M 25 50 V 38 L 28 34 L 31 38 V 50 Z
+      M 45 50 V 38 L 48 34 L 51 38 V 50 Z
+      M 65 50 V 38 L 68 34 L 71 38 V 50 Z
+      M 85 50 V 38 L 88 34 L 91 38 V 50 Z
+      M 105 50 V 38 L 108 34 L 111 38 V 50 Z
+      M 125 50 V 38 L 128 34 L 131 38 V 50 Z
+      M 145 50 V 38 L 148 34 L 151 38 V 50 Z
+      M 165 50 V 38 L 168 34 L 171 38 V 50 Z
+      M 185 50 V 38 L 188 34 L 191 38 V 50 Z
+      M 205 50 V 38 L 208 34 L 211 38 V 50 Z
+      M 225 50 V 38 L 228 34 L 231 38 V 50 Z
+      M 245 50 V 38 L 248 34 L 251 38 V 50 Z
+      M 265 50 V 38 L 268 34 L 271 38 V 50 Z
+      M 285 50 V 38 L 288 34 L 291 38 V 50 Z
+      M 305 50 V 38 L 308 34 L 311 38 V 50 Z
+    " />
+  </g>
+
+  <line class="mtn-line" x1="0" y1="50" x2="320" y2="50" stroke-width="2" stroke-linecap="round" />
+</svg>
     </div>
   </header>
 
