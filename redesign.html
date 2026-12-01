@@ -128,7 +128,16 @@ body::after{background:var(--patc);-webkit-mask:var(--pat) 0 0/240px 240px repea
 .verdicts{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:10px 0}
 .flag{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .85rem "Public Sans",sans-serif;cursor:pointer}
 .flag[aria-pressed="true"]{border-color:var(--ink);background:var(--accbg)}
-.flag[aria-pressed="true"]::before{content:"✓";font-weight:800}
+.flag .ltr{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);font:800 .8rem/1 "Public Sans",sans-serif}
+.flag[aria-pressed="true"] .ltr{background:var(--ink);color:var(--sf)}
+.flag[aria-pressed="true"]::after{content:"✓";font-weight:800;margin-left:auto}
+.step{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.step .btn:disabled{opacity:.45;cursor:not-allowed}
+.step .hint{font-size:.85rem;color:var(--mut);flex-basis:100%;order:3}
+.step .mini{margin-top:0}
+.verdicts.preview{list-style:none;padding:0}
+.verdicts.preview .flag{cursor:default}.marked button:disabled{cursor:not-allowed;opacity:.6}
+.marked .lock{color:var(--mut);font-size:.82rem}
 .marked{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .marked button{width:100%;min-height:38px;display:flex;align-items:center;gap:8px;text-align:left;font:inherit;font-size:.88rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);cursor:pointer}
 .marked button.cur{border:2px solid var(--ink)}
@@ -175,12 +184,6 @@ body::after{background:var(--patc);-webkit-mask:var(--pat) 0 0/240px 240px repea
 </header>
 <div class="wrap">
 
-<section class="card">
-  <span class="tag">Your review</span>
-  <h2>Course page makeover</h2>
-  <p>Tap each section of the course page and decide: does it <b>support the objective</b>, is it <b>on target but needs revision</b>, or is it <b>drift</b>?</p>
-</section>
-
 <div class="layout">
   <div class="mock" aria-label="Course page under review">
     <div class="mockbar"><i></i><i></i><i></i><span>lms.example.org/grade6-science/earth-systems/02.04-water-cycle</span></div>
@@ -218,6 +221,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp
 var OBJ="Students will be able to explain how water moves through the water cycle by evaporation, condensation, precipitation, and collection.";
 var V={aligned:"Supports the objective",revise:"On target, needs revision",drift:"Drift"};
 var IC={aligned:"🎯",revise:"✏️",drift:"🍃"};
+var LT={aligned:"A",revise:"B",drift:"C"};
 function vTag(v){return (IC[v]?IC[v]+" ":"")+(V[v]||"no call")}
 // k = the facilitator's call for each section
 var BLOCKS=[
@@ -239,23 +243,35 @@ var BLOCKS=[
 var GROUPS=[["revise","Send back to CS / Writer: on target, needs revision"],["drift","Send back to CS / Writer: drift to cut or refocus"],["aligned","Keep: supports the objective"]];
 
 /* ===== State: kept for this browser tab only ===== */
-var KEY="moduleMakeover.main.v3",S;
-function fresh(){return {notes:{},sel:null,done:false,key:false}}
+var KEY="moduleMakeover.main.v5",S;
+function fresh(){return {notes:{},sel:null,max:-1,done:false,key:false}}
 try{S=JSON.parse(sessionStorage.getItem(KEY)||"null")}catch(e){}
 if(!S||!S.notes)S=fresh();
+if(typeof S.max!=="number")S.max=-1;
+if(S.max<0)S.sel=null;
+// S.max = the furthest section opened so far (-1 = not started); sections up to it are shown
+function start(){S.max=0;S.sel=BLOCKS[0].id;redraw();
+  var t=$(".pb.sel");if(t)t.scrollIntoView({behavior:"smooth",block:"center"})}
+function unlocked(i){return i<=S.max}
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function callOf(id){return (S.notes[id]||{}).v||""}
 function setCall(id,v){if(v)S.notes[id]={v:v};else delete S.notes[id]}
 function num(id){for(var i=0;i<BLOCKS.length;i++)if(BLOCKS[i].id===id)return i+1}
 function block(id){return BLOCKS[num(id)-1]}
 function redraw(){save();drawPage();drawPanel();drawHandoff()}
-function select(id){S.sel=id;redraw()}
+function select(id){if(!unlocked(num(id)-1))return;S.sel=id;redraw()}
+function go(i){if(i<0||i>=BLOCKS.length)return;
+  // the next section appears only when "Next section" is clicked after the current one has a call
+  if(i===S.max+1&&callOf(BLOCKS[S.max].id))S.max=i;
+  if(!unlocked(i))return;select(BLOCKS[i].id);
+  var t=$(".pb.sel");if(t){var r=t.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)t.scrollIntoView({behavior:"smooth",block:"center"})}}
 
 /* ===== The course page ===== */
 function drawPage(){
   var pg=$("#page");pg.innerHTML="";
   pg.append(h("p","pgtitle","The Water Cycle"));
-  BLOCKS.forEach(function(b){
+  if(S.max<0)return;
+  BLOCKS.filter(function(b,j){return unlocked(j)}).forEach(function(b){
     var d=h("div","pb"+(S.sel===b.id?" sel":""),b.html);
     d.tabIndex=0;d.setAttribute("role","button");d.setAttribute("aria-label","Review: "+b.label);
     d.append(h("span","pin"+(callOf(b.id)?" done":""),String(num(b.id))));
@@ -269,25 +285,43 @@ function drawPage(){
 function drawPanel(){
   var p=$("#panel"),n=BLOCKS.length;p.innerHTML="";
   p.append(h("div","obj","<b>Objective:</b> "+OBJ));
-  if(!S.sel){
-    p.append(h("h3",null,"Review a section"),h("p","mut","Start with section 1. Tap each numbered section of the course page and decide whether it supports the objective. All "+n+" need a call."));
-  }else{
-    var b=block(S.sel),cur=callOf(S.sel),fl=h("div","verdicts");
-    p.append(h("span","tag","Section #"+num(S.sel)+" of "+n),h("h3",null,esc(b.label)),h("p","mut","Does this section support the objective?"));
-    Object.keys(V).forEach(function(k){
-      var f=h("button","flag","<span aria-hidden='true'>"+IC[k]+"</span>"+V[k]);f.setAttribute("aria-pressed",cur===k?"true":"false");
-      f.onclick=function(){setCall(S.sel,cur===k?"":k);redraw()};fl.append(f);
-    });
-    var clr=h("button","mini","Clear this call");clr.onclick=function(){setCall(S.sel,"");redraw()};
-    p.append(fl,clr);
+  if(S.max<0){
+    p.append(h("h3",null,"Your choices"),h("p","mut","For each section, you’ll decide which of these fits:"));
+    var cl=h("ul","verdicts preview");
+    Object.keys(V).forEach(function(k){cl.append(h("li","flag","<span class='ltr'>"+LT[k]+"</span><span aria-hidden='true'>"+IC[k]+"</span>"+V[k]))});
+    p.append(cl,h("p","mut","Make a call, then click Next section to see the next one."));
+    var sb=h("button","btn","Start review →");sb.onclick=start;p.append(sb);
+    return;
   }
+  var i=num(S.sel)-1,b=block(S.sel),cur=callOf(S.sel),fl=h("div","verdicts");
+  p.append(h("span","tag","Section #"+(i+1)+" of "+n),h("h3",null,esc(b.label)),h("p","mut","Does this section support the objective?"));
+  Object.keys(V).forEach(function(k){
+    var f=h("button","flag","<span class='ltr'>"+LT[k]+"</span><span aria-hidden='true'>"+IC[k]+"</span>"+V[k]);f.setAttribute("aria-pressed",cur===k?"true":"false");
+    f.setAttribute("aria-label",LT[k]+": "+V[k]);
+    f.onclick=function(){setCall(S.sel,cur===k?"":k);redraw()};fl.append(f);
+  });
+  var clr=h("button","mini","Clear this call");clr.onclick=function(){setCall(S.sel,"");redraw()};
+  p.append(fl,clr);
+  // step controls: the next section stays hidden until this one has a call
+  var st=h("div","step"),prev=h("button","mini","← Previous");
+  prev.disabled=i===0;prev.onclick=function(){go(i-1)};
+  st.append(prev);
+  if(i<n-1){
+    var nx=h("button","btn","Next section →");nx.disabled=!cur;nx.onclick=function(){go(i+1)};
+    if(!cur)st.append(h("span","hint","Make a call to unlock section "+(i+2)));
+    st.append(nx);
+  }else{
+    st.append(h("span","hint",cur?"Last section. Choose “Done with review” below.":"Last section. Make a call to finish."));
+  }
+  p.append(st);
   var done=BLOCKS.filter(function(b){return callOf(b.id)}).length,ul=h("ul","marked");
   p.append(h("h3",null,"Reviewed: "+done+" of "+n));
-  BLOCKS.forEach(function(b){
-    var v=callOf(b.id),li=h("li");
-    var bt=h("button",(v?"filled":"")+(S.sel===b.id?" cur":""),"<b>#"+num(b.id)+"</b><span class='slot'>"+(v?"<span class='vc'><span aria-hidden='true'>"+IC[v]+"</span>"+V[v]+"</span>":"")+"</span>");
-    bt.setAttribute("aria-label","Section "+num(b.id)+(v?": "+b.label+", "+V[v]:": not reviewed yet"));
-    bt.onclick=function(){select(b.id);var t=$(".pb.sel");if(t)t.scrollIntoView({behavior:"smooth",block:"center"})};
+  BLOCKS.forEach(function(b,j){
+    var v=callOf(b.id),li=h("li"),open=unlocked(j);
+    var bt=h("button",(v?"filled":"")+(S.sel===b.id?" cur":""),"<b>#"+num(b.id)+"</b><span class='slot'>"+(v?"<span class='vc'><span aria-hidden='true'>"+IC[v]+"</span>"+V[v]+"</span>":(open?"":"<span class='lock'>🔒 Locked</span>"))+"</span>");
+    bt.disabled=!open;
+    bt.setAttribute("aria-label","Section "+num(b.id)+(v?": "+b.label+", "+V[v]:open?": not reviewed yet":": locked until the section before it has a call"));
+    bt.onclick=function(){go(j)};
     li.append(bt);ul.append(li);
   });
   p.append(ul);

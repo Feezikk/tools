@@ -34,6 +34,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .rail li.done button{color:var(--aurora);border-color:var(--aurora)}
 
 .stage{padding-block:40px 24px;display:flex;flex-direction:column;gap:28px}
+.stage:focus{outline:none}
 .eyebrow{font-family:var(--f-display);font-size:.9rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ice);font-weight:600}
 h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.05}
 h1{font-size:clamp(2.6rem,6.5vw,4.8rem);font-weight:700}
@@ -49,9 +50,10 @@ button{font:inherit;font-family:var(--f-display);font-weight:600;font-size:1.05r
 button.primary,[data-primary]{background:var(--gold);border-color:var(--gold);color:var(--tile-ink);box-shadow:0 6px 0 #C98F12}
 button.primary:active,[data-primary]:active{transform:translateY(4px);box-shadow:0 2px 0 #C98F12}
 button:hover{transform:translateY(-2px)}
-button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
-.hint{font-size:.9rem;color:var(--frost)}
-kbd{font-family:var(--f-display);font-size:.85em;border:1px solid var(--glass-line);border-bottom-width:3px;border-radius:5px;padding:0 6px;background:var(--glass)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.hint{font-size:.9rem;color:var(--frost);text-wrap:pretty}
+.score .hint{max-width:none;font-size:1rem}
+kbd{font-family:var(--f-display);font-size:.85em;color:var(--snow);border:1px solid var(--glass-line);border-bottom-width:3px;border-radius:5px;padding:0 6px;background:var(--glass)}
 
 .setting{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--glass-line);background:var(--glass);border-radius:14px;max-width:520px}
 .setting label{font-family:var(--f-display);font-weight:600}
@@ -71,11 +73,6 @@ input[type=range]{accent-color:var(--gold);flex:1;min-width:140px}
 .t{font-family:var(--f-display);font-weight:700;font-size:clamp(1.7rem,5.2vw,3.6rem);line-height:1;width:1.05em;height:1.3em;display:grid;place-items:center;border-radius:10px;background:var(--snow);color:var(--tile-ink);box-shadow:0 4px 0 #9FB3E0;position:relative}
 .flat .chunk:nth-child(odd) .t{transform:rotate(-3deg)}
 .flat .chunk:nth-child(even) .t{transform:rotate(2.5deg)}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;width:100%}
-.group{border-radius:18px;padding:16px 18px 22px;display:flex;flex-direction:column;gap:14px;background:var(--c);color:var(--tile-ink);box-shadow:0 8px 0 rgba(0,0,0,.18)}
-.group .lab{font-family:var(--f-display);font-size:1rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.group .items{display:flex;flex-direction:column;gap:12px}
-.group .t{box-shadow:0 4px 0 rgba(0,0,0,.18)}
 
 .timer{height:12px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);overflow:hidden}
 .timer span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--aurora),var(--ice),var(--violet));transform-origin:left}
@@ -84,22 +81,10 @@ input[type=range]{accent-color:var(--gold);flex:1;min-width:140px}
 .covered svg{width:56px;height:56px;color:var(--ice)}
 .covered b{font-family:var(--f-display);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--snow)}
 
-textarea{font-family:var(--f-display);font-weight:600;font-size:1.5rem;letter-spacing:.06em;width:100%;min-height:110px;padding:14px 16px;border-radius:16px;border:2px solid var(--glass-line);background:rgba(255,255,255,.1);color:var(--snow);resize:vertical;box-sizing:border-box;text-transform:uppercase}
-textarea::placeholder{color:var(--frost);text-transform:none;letter-spacing:0;font-weight:500}
-.field{display:flex;flex-direction:column;gap:8px}
-.field label{font-family:var(--f-display);font-weight:600}
-
 .score{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
-.big{font-family:var(--f-display);font-weight:700;font-size:clamp(2.8rem,7vw,4.8rem);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
-.big small{font-size:.38em;color:var(--frost);font-weight:500}
 .note{border-left:5px solid var(--aurora);padding:6px 0 6px 16px;max-width:70ch;font-size:1.1rem}
 
 /* debrief */
-.compare{display:grid;gap:14px;max-width:660px}
-.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;font-family:var(--f-display)}
-.bar .track{height:26px;background:var(--glass);border:1px solid var(--glass-line);border-radius:999px;overflow:hidden}
-.bar .fill{height:100%;border-radius:999px;transition:width 1.1s cubic-bezier(.3,1.3,.5,1)}
-.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .rgrid{display:flex;flex-wrap:wrap;justify-content:center;row-gap:18px}
 .rgrid .w{display:contents}
 .rgrid.meaning .w{display:flex}
@@ -135,11 +120,10 @@ textarea::placeholder{color:var(--frost);text-transform:none;letter-spacing:0;fo
 .shelf .t{font-size:clamp(1.3rem,2.7vw,2rem);border-radius:9px}
 .shelf .items{flex:1;align-content:flex-end}
 .shelf .plank{height:10px;margin:auto -16px 0;background:var(--c)}
-.shelf .slot{width:8rem;height:3.2rem;border:2px dashed var(--glass-line);border-radius:10px}
-.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media (max-width:640px){.ideas{grid-template-columns:1fr}}
 .ideas div{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-left:6px solid var(--c);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 24px rgba(5,10,40,.35)}
-.ideas h3{color:var(--c)}
+.ideas h3{color:color-mix(in srgb, var(--c) 50%, #fff)}
 .ideas p{color:var(--snow);font-size:1rem;opacity:.9}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
@@ -175,8 +159,17 @@ textarea::placeholder{color:var(--frost);text-transform:none;letter-spacing:0;fo
     <input type="range" id="secs" min="5" max="30" step="1" value="10">
     <output id="secsOut">10 s</output>
   </div>
-  <p class="hint">Have paper and pen ready. Press <kbd>Enter</kbd> or <kbd>→</kbd> to move forward.</p>
+  <p class="hint" style="max-width:none">Have paper and pen ready. Every round gets the same study time. Press <kbd>Enter</kbd> or <kbd>→</kbd> to move forward, and <kbd>←</kbd> to go back.</p>
   <div class="btns"><button class="primary" data-primary data-go="r1-study">Start Round 1</button></div>
+</section>
+
+<section class="stage" data-screen="ready" hidden>
+  <div class="head">
+    <div class="eyebrow" id="readyEyebrow"></div>
+    <h2 id="readyTitle"></h2>
+    <p class="lede" id="readyLede"></p>
+  </div>
+  <div class="btns"><button class="primary" data-primary id="readyBtn">Start</button></div>
 </section>
 
 <section class="stage" data-screen="study" hidden>
@@ -186,18 +179,18 @@ textarea::placeholder{color:var(--frost);text-transform:none;letter-spacing:0;fo
   </div>
   <div class="board" id="studyBoard"></div>
   <div class="timer"><span id="timerBar"></span></div>
-  <div class="btns"><span class="count" id="countText"></span><button data-primary id="hideNow">Hide now</button></div>
+  <div class="btns"><span class="count" id="countText" aria-hidden="true"></span><span class="sr" id="srTimer" aria-live="polite"></span><button id="hideNow">Hide now</button></div>
 </section>
 
 <section class="stage" data-screen="recall" hidden>
   <div class="head">
     <div class="eyebrow" id="recallEyebrow"></div>
     <h2 id="recallTitle">Write down every letter you remember.</h2>
-    <p class="lede" id="recallLede">Use paper and pen. Keep them in order if you can.</p>
+    <p class="lede" id="recallLede">Use paper and pen. Any order is fine.</p>
   </div>
   <div class="board" id="recallBoard"><div class="covered">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
-    <b>Write down what you remember</b><span>The letters are hidden. No peeking.</span></div></div>
+    <b>Write down what you remember</b><span>The board is hidden. No peeking.</span></div></div>
   <div class="btns"><button class="primary" data-primary id="checkBtn">Show the answer</button></div>
 </section>
 
@@ -216,20 +209,21 @@ textarea::placeholder{color:var(--frost);text-transform:none;letter-spacing:0;fo
 <section class="stage" data-screen="debrief" hidden>
   <div class="head">
     <div class="eyebrow">Debrief</div>
-    <h2>The design made the difference.</h2>
-    <p class="lede">Rounds 1 and 2 had 22 letters each. Round 3 had 38, and for most people it was still the easiest. Round 1 hid the meaning, Round 2 buried it in clutter, and Round 3 stored it on labeled shelves.</p>
-  </div>
-  <div class="compare" id="compare"></div>
-
-  <div class="head"><div class="eyebrow">What the game shows</div></div>
-  <div class="ideas">
-    <div style="--c:var(--ice)"><h3>Working memory is small</h3><p>We can only juggle a handful of items at once. Clutter competes for those same few slots, so in Round 2 the decoys and decorations crowded out the words you needed.</p></div>
-    <div style="--c:var(--berry)"><h3>Chunking expands it</h3><p>“MITTEN” is one item, not six letters. Meaningful chunks let the same 22 letters fit in far fewer slots.</p></div>
-    <div style="--c:var(--gold)"><h3>Organize the closet</h3><p>Dirksen compares long-term memory to a closet. Things stored in a clear structure, like the labeled shelves in Round 3, are easier to put away. The empty labels on the recall screen then helped you pull them back out.</p></div>
-    <div style="--c:var(--aurora)"><h3>Hook onto what they know</h3><p>New information sticks when it connects to existing knowledge. Round 1 had that connection available, and the bad chunking hid it.</p></div>
+    <h2 id="debTitle">Which round was easiest to remember?</h2>
+    <p class="lede" id="debLede">Hands up for Round 1, Round 2, then Round 3. Then talk it through: which was hardest, and why?</p>
   </div>
 
-  <div class="btns"><button id="restart">Play again</button></div>
+  <div id="debReveal" style="display:flex;flex-direction:column;gap:28px" hidden>
+    <p class="note">Fair question: Round 3 had some help. Its shelf labels stayed on screen while you wrote. That's not a cheat. It's part of the design: structure that helps you store information also gives you cues to pull it back out. Round 3 also came last, after two rounds of practice, so some of the gain may just be warming up.</p>
+    <div class="head"><div class="eyebrow">What the game shows</div></div>
+    <div class="ideas">
+      <div style="--c:var(--ice)"><h3>Working memory is small</h3><p>Back to the opening guess: most research puts it at about four chunks, fewer than the famous “seven.” Every round was a test of how to use those few slots well.</p></div>
+      <div style="--c:var(--berry)"><h3>Chunk on what they know</h3><p>Round 1: “MITTEN” is one item, not six letters, because the word is already in long-term memory. Breaking it in the wrong places hid that hook, so 22 letters needed 22 slots instead of 5.</p></div>
+      <div style="--c:var(--violet)"><h3>Cut the clutter</h3><p>Round 2: the words never changed, but every stray letter, sticker and snowflake claimed some attention. Anything that isn't the lesson spends capacity the lesson needs.</p></div>
+      <div style="--c:var(--gold)"><h3>Organize the closet</h3><p>Round 3: Julie Dirksen compares long-term memory to a closet. Things stored in a clear structure, like labeled shelves, are easier to put away, and the labels help you pull them back out.</p></div>
+    </div>  </div>
+
+  <div class="btns"><button class="primary" data-primary id="debBtn">Show what the game shows</button><button id="restart" hidden>Play again</button></div>
 </section>
 </div>
 
@@ -237,32 +231,35 @@ textarea::placeholder{color:var(--frost);text-transform:none;letter-spacing:0;fo
 const ROUNDS = {
   r1: {
     label: "Round 1 · No design",
-    chunks: ["S","NOWMI","TTENS","LEDCO","COAIC","E"],
+    chunks: ["SN","OWMI","TTE","NSLE","DCOC","OAI","CE"],
     words: ["SNOW","MITTEN","SLED","COCOA","ICE"],
     colors: ["var(--ice)","var(--berry)","var(--gold)","var(--cocoa)","var(--aurora)"],
-    note: "Six chunks with no meaning and no structure. Most people hold three or four before the rest falls away.",
-    revealNote: "Five everyday winter words were there the whole time. Moving each break by one letter hid them, so your brain had to hold 22 loose letters instead of 5 words.",
-    hint: "Check your paper against the board. Count the letters you got, out of 22.",
+    note: "Seven clumps of letters with no meaning and no structure. Each letter has to be held on its own, so most people lose the thread after the first few.",
+    revealNote: "Five everyday winter words were there the whole time. Putting the breaks in the wrong places hid them, so your brain had to hold 22 loose letters instead of 5 words.",
+    hint: "Check your paper against the board. Count every correct letter, in any order, out&nbsp;of&nbsp;22.",
     reveal: "Reveal the hidden words",
-    next: "Start Round 2"
+    next: "On to Round 2"
   },
   r2: {
     label: "Round 2 · Cluttered",
+    studyTitle: "Memorize the words.",
+    recallTitle: "Write down every word you remember.",
+    recallLede: "Use paper and pen. Any order is fine.",
     words: ["SKATE","SCARF","ELF","FROST","PINE"],
     pos: [[4,6],[50,16],[34,44],[6,70],[58,74]],
     colors: ["var(--ice)","var(--berry)","var(--pine)","var(--violet)","var(--gold)"],
-    note: "The five words were right there in clean white tiles. But every decoy letter, sticker and snowflake asked for a slice of your attention, and working memory only has a few slices to give.",
+    note: "The five words were right there the whole time. But every stray letter, sticker and snowflake asked for a slice of your attention, and working memory only has a few slices to give.",
     revealNote: "Take the clutter away and the five words stand out right away. Nothing about the words changed. Only the noise around them did.",
-    hint: "Check your paper. Count the real words you got, out of 5.",
+    hint: "Check your paper. Count the real words you got, out&nbsp;of&nbsp;5.",
     reveal: "Clear the clutter",
-    next: "Start Round 3"
+    next: "On to Round 3"
   },
   r3: {
     label: "Round 3 · Designed",
     closet: "Getting ready for a snow day",
     shelves: [
       {label:"Wear it", items:["HAT","BOOTS"], color:"var(--berry)"},
-      {label:"Play in it", items:["SKI","SLEDDING"], color:"var(--ice)"},
+      {label:"Play in it", items:["SKI","TOBOGGAN"], color:"var(--ice)"},
       {label:"Warm up with it", items:["CIDER","SOUP"], color:"var(--gold)"},
       {label:"Clear it", items:["SHOVEL","SALT"], color:"var(--pine)"}
     ],
@@ -270,13 +267,12 @@ const ROUNDS = {
     recallTitle: "Write down every word you remember.",
     recallLede: "Use paper and pen. The shelf labels are still there to help you.",
     note: "Eight words and 38 letters, far more than the 22 in Rounds 1 and 2. A clear purpose, labeled shelves and a calm board let you store more, and the labels on the recall screen helped you find it again.",
-    hint: "Check your paper. Count the words you got, out of 8.",
+    hint: "Check your paper. Count the words you got, out&nbsp;of&nbsp;8.",
     next: "Go to the debrief"
   }
 };
 ROUNDS.r3.chunks = ROUNDS.r3.shelves.flatMap(g => g.items);
 ROUNDS.r2.chunks = ROUNDS.r2.words;
-const TOTAL = r => ROUNDS[r].chunks.join("").length;
 
 /* Round 2 clutter: built once with a seeded random so study and answer boards match */
 const ICONS = {
@@ -302,30 +298,32 @@ function buildClutter(){
   const icons = Object.keys(ICONS);
   for (let i=0;i<26;i++){
     const x = rand()*94, y = rand()*88, s = 22 + rand()*46;
-    html += `<span class="dec" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;color:${pick(PAL)};opacity:${(.45+rand()*.55).toFixed(2)};transform:rotate(${Math.round(rand()*360)}deg)">${ICONS[pick(icons)]}</span>`;
+    html += `<span class="dec" aria-hidden="true" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;color:${pick(PAL)};opacity:${(.45+rand()*.55).toFixed(2)};transform:rotate(${Math.round(rand()*360)}deg)">${ICONS[pick(icons)]}</span>`;
   }
   // decoy letters
   const AZ = "ABCDEFGHIJKLMNOPRSTUVWY";
-  for (let i=0;i<30;i++){
-    const [x,y] = spot(), white = rand() < .4, sz = (.55 + rand()*.55).toFixed(2);
-    html += `<span class="decoy" style="left:${x}%;top:${y}%;font-size:${sz}em;transform:rotate(${Math.round(rand()*50-25)}deg)"><span class="t" style="${white?"":`background:${pick(PAL.slice(0,7))};`}">${pick(AZ)}</span></span>`;
+  for (let i=0;i<34;i++){
+    const [x,y] = spot(), white = rand() < .75, sz = (.8 + rand()*.25).toFixed(2);
+    html += `<span class="decoy" aria-hidden="true" style="left:${x}%;top:${y}%;font-size:${sz}em;transform:rotate(${Math.round(rand()*50-25)}deg)"><span class="t" style="${white?"":`background:${pick(PAL.slice(0,7))};`}">${pick(AZ)}</span></span>`;
   }
   // stickers
   // snowman just below ELF (no random draws, so the rest of the layout stays put)
   const [ex, ey] = R.pos[R.words.indexOf("ELF")];
-  html += `<span class="dec" style="left:calc(${ex}% + 1.6em);top:calc(${ey}% + 1.7em);width:clamp(64px,9vw,104px);height:clamp(90px,12.6vw,146px);font-size:clamp(1.2rem,3.4vw,2.5rem)"><svg viewBox="0 0 60 84"><rect x="18" y="2" width="24" height="14" rx="2" fill="#1B2350"/><rect x="12" y="15" width="36" height="5" rx="2" fill="#1B2350"/><rect x="18" y="11" width="24" height="4" fill="#FF5D8F"/><circle cx="30" cy="62" r="20" fill="#F4F8FF"/><circle cx="30" cy="32" r="13" fill="#F4F8FF"/><circle cx="25" cy="29" r="1.8" fill="#1B2350"/><circle cx="35" cy="29" r="1.8" fill="#1B2350"/><polygon points="30,32 42,35 30,36" fill="#FF9A5C"/><rect x="17" y="42" width="26" height="6" rx="3" fill="#46E3C1"/><rect x="35" y="44" width="6" height="14" rx="3" fill="#46E3C1"/><circle cx="30" cy="56" r="2" fill="#1B2350"/><circle cx="30" cy="65" r="2" fill="#1B2350"/></svg></span>`;
-  [["      ","var(--berry)"],["WOW","var(--gold)"],["        ","var(--aurora)"],["!!!","var(--cocoa)"]].forEach(([t,c])=>{
+  html += `<span class="dec" aria-hidden="true" style="left:calc(${ex}% + 1.6em);top:calc(${ey}% + 1.7em);width:clamp(64px,9vw,104px);height:clamp(90px,12.6vw,146px);font-size:clamp(1.2rem,3.4vw,2.5rem)"><svg viewBox="0 0 60 84"><rect x="18" y="2" width="24" height="14" rx="2" fill="#1B2350"/><rect x="12" y="15" width="36" height="5" rx="2" fill="#1B2350"/><rect x="18" y="11" width="24" height="4" fill="#FF5D8F"/><circle cx="30" cy="62" r="20" fill="#F4F8FF"/><circle cx="30" cy="32" r="13" fill="#F4F8FF"/><circle cx="25" cy="29" r="1.8" fill="#1B2350"/><circle cx="35" cy="29" r="1.8" fill="#1B2350"/><polygon points="30,32 42,35 30,36" fill="#FF9A5C"/><rect x="17" y="42" width="26" height="6" rx="3" fill="#46E3C1"/><rect x="35" y="44" width="6" height="14" rx="3" fill="#46E3C1"/><circle cx="30" cy="56" r="2" fill="#1B2350"/><circle cx="30" cy="65" r="2" fill="#1B2350"/></svg></span>`;
+  [["BRRR","var(--berry)"],["WOW","var(--gold)"],["SNOW DAY!","var(--aurora)"],["!!!","var(--cocoa)"]].forEach(([t,c])=>{
     const [x,y] = spot();
-    html += `<span class="sticker" style="left:${Math.min(x,84)}%;top:${y}%;--c:${c};transform:rotate(${Math.round(rand()*40-20)}deg)">${t}</span>`;
+    html += `<span class="sticker" aria-hidden="true" style="left:${Math.min(x,76)}%;top:${y}%;--c:${c};transform:rotate(${Math.round(rand()*40-20)}deg)">${t}</span>`;
   });
   // real words
   R.words.forEach((w,i)=>{
-    html += `<span class="word" style="left:${R.pos[i][0]}%;top:${R.pos[i][1]}%">${[...w].map((ch,j)=>`<span class="t" style="--wc:${R.colors[i]};--r:${Math.round(rand()*28-14)}deg;--dy:${Math.round(rand()*24-12)}px;--mx:${j?Math.round(rand()*10):0}px">${ch}</span>`).join("")}</span>`;
+    const [pre, post] = [["",""],["B",""],["",""],["","K"],["",""]][i];
+    const hug = (ch, side) => ch ? `<span class="decoy" aria-hidden="true" style="${side}:calc(100% + 5px);top:${side==="left"?8:-6}px;transform:rotate(${side==="left"?9:-7}deg)"><span class="t">${ch}</span></span>` : "";
+    html += `<span class="word" style="left:${R.pos[i][0]}%;top:${R.pos[i][1]}%">${hug(pre,"right")}${hug(post,"left")}${[...w].map((ch,j)=>`<span class="t" style="--wc:${R.colors[i]};--r:${Math.round(rand()*28-14)}deg;--dy:${Math.round(rand()*24-12)}px;--mx:${j?Math.round(rand()*10):0}px">${ch}</span>`).join("")}</span>`;
   });
   return CLUTTER = html;
 }
 
-const state = { round: "r1", secs: 10, scores: {}, timer: null, revealed: false };
+const state = { round: "r1", secs: 10, timer: null, revealed: false, debriefShown: false };
 const $ = s => document.querySelector(s);
 const screens = [...document.querySelectorAll("[data-screen]")];
 
@@ -334,18 +332,20 @@ function renderBoard(r){
   const R = ROUNDS[r];
   if (r === "r2") return `<div class="clutter">${buildClutter()}</div>`;
   if (R.shelves) return closet(R, false);
-  if (R.groups) return `<div class="groups">${R.groups.map(g=>`<div class="group" style="--c:${g.color}"><div class="lab">${g.label}</div><div class="items">${g.items.map(tiles).join("")}</div></div>`).join("")}</div>`;
   return `<div class="flat">${R.chunks.map(tiles).join("")}</div>`;
 }
 
 function closet(R, empty){
-  return `<div class="closet"><div class="closet-title">${ICONS.flake}${R.closet}</div><div class="shelves">${R.shelves.map(sh=>`<div class="shelf" style="--c:${sh.color}"><span class="lab">${sh.label}</span><div class="items">${sh.items.map(w=>empty?`<span class="slot"></span>`:tiles(w)).join("")}</div><div class="plank"></div></div>`).join("")}</div></div>`;
+  return `<div class="closet"><div class="closet-title">${ICONS.flake}${R.closet}</div><div class="shelves">${R.shelves.map(sh=>`<div class="shelf" style="--c:${sh.color}"><span class="lab">${sh.label}</span><div class="items">${empty ? "" : sh.items.map(tiles).join("")}</div><div class="plank"></div></div>`).join("")}</div></div>`;
 }
 const COVERED = document.querySelector("#recallBoard").innerHTML;
-const DEFAULTS = { study: "Memorize these letters.", recall: "Write down every letter you remember.", lede: "Use paper and pen. Keep them in order if you can." };
+const DEFAULTS = { study: "Memorize these letters.", recall: "Write down every letter you remember.", lede: "Use paper and pen. Any order is fine." };
 
 function show(name){
   screens.forEach(s => s.hidden = s.dataset.screen !== name);
+  // move focus to the new screen so Enter never re-clicks a stale button (e.g. a rail button)
+  const cur = screens.find(s => s.dataset.screen === name);
+  if (cur){ cur.tabIndex = -1; cur.focus({preventScroll:true}); }
   const step = name === "intro" ? "intro" : name === "debrief" ? "debrief" : state.round;
   const order = ["intro","r1","r2","r3","debrief"];
   document.querySelectorAll("#rail li").forEach(li => {
@@ -363,10 +363,13 @@ function startStudy(r){
   $("#studyBoard").classList.toggle("see-through", r === "r2");
   setSnow(r === "r2" ? 260 : 0);
   show("study");
-  const end = Date.now() + state.secs*1000, bar = $("#timerBar");
+  const end = Date.now() + state.secs*1000, bar = $("#timerBar"), sr = $("#srTimer");
   clearInterval(state.timer);
+  sr.textContent = `${state.secs} seconds to study.`;
+  let warned = state.secs <= 5;
   const tick = () => {
     const left = Math.max(0, end - Date.now());
+    if (!warned && left <= 5000){ warned = true; sr.textContent = "5 seconds left."; }
     bar.style.transform = `scaleX(${left/(state.secs*1000)})`;
     $("#countText").textContent = `${Math.ceil(left/1000)} s left`;
     if (left <= 0) goRecall();
@@ -384,22 +387,20 @@ function goRecall(){
   show("recall");
 }
 
-function lcs(a,b){
-  const m=a.length,n=b.length; if(!m||!n) return 0;
-  let prev=new Array(n+1).fill(0);
-  for(let i=1;i<=m;i++){const cur=[0];for(let j=1;j<=n;j++){cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);}prev=cur;}
-  return prev[n];
-}
-function scoreAnswer(text, r){
-  const tokens = text.toUpperCase().split(/[^A-Z]+/).filter(Boolean);
-  if (!tokens.length) return null;
-  return { letters: lcs(ROUNDS[r].chunks.join(""), tokens.join("")) };
+function showReady(r){
+  clearInterval(state.timer);
+  setSnow(0);
+  state.round = r;
+  const n = r.slice(1);
+  $("#readyEyebrow").textContent = ROUNDS[r].label;
+  $("#readyTitle").textContent = `Ready for Round ${n}?`;
+  $("#readyLede").textContent = `Pens ready. The board stays up for ${state.secs} seconds, then it disappears.`;
+  $("#readyBtn").textContent = `Start Round ${n}`;
+  show("ready");
 }
 
 function showResult(){
   const r = state.round, R = ROUNDS[r];
-  const s = null;
-  state.scores[r] = s;
   state.revealed = false;
   $("#resultEyebrow").textContent = R.label;
   $("#resultTitle").textContent = "Here's what was on the board.";
@@ -424,9 +425,45 @@ function revealWords(){
   $("#nextBtn").textContent = R.next;
 }
 
+/* Debrief: poll first, then reveal the takeaways (so the screen doesn't answer the poll for the room) */
+function setDebrief(revealed){
+  state.debriefShown = revealed;
+  $("#debTitle").textContent = revealed ? "The design made the difference." : "Which round was easiest to remember?";
+  $("#debLede").textContent = revealed
+    ? "Rounds 1 and 2 had 22 letters each. Round 3 had 38, almost twice as many. If it still felt easier, here's why: Round 1 hid the meaning, Round 2 buried it in clutter, and Round 3 stored it on labeled shelves, then kept the labels up as cues when it was time to remember."
+    : "Hands up for Round 1, Round 2, then Round 3. Then talk it through: which was hardest, and why?";
+  $("#debReveal").hidden = !revealed;
+  $("#restart").hidden = !revealed;
+  const btn = $("#debBtn");
+  btn.hidden = revealed;
+  revealed ? btn.removeAttribute("data-primary") : btn.setAttribute("data-primary","");
+}
 function showDebrief(){
-  $("#compare").innerHTML = `<p class="hint" style="font-size:1.1rem">Quick poll: which round was easiest to remember? Which was hardest, and why?</p>`;
+  clearInterval(state.timer);
+  setSnow(0);
+  setDebrief(false);
   show("debrief");
+}
+
+/* Going back one step (← / PageUp), for when the facilitator advances by mistake */
+function prevRoundResult(){
+  const order = ["r1","r2","r3"], i = order.indexOf(state.round);
+  if (i <= 0){ state.round = "r1"; setSnow(0); return show("intro"); }
+  state.round = order[i-1];
+  setSnow(state.round === "r2" ? 110 : 0);
+  showResult();
+  if (ROUNDS[state.round].reveal) revealWords();
+}
+function goBack(){
+  const vis = screens.find(s => !s.hidden), name = vis && vis.dataset.screen;
+  clearInterval(state.timer);
+  if (name === "study" || name === "ready") return prevRoundResult();
+  if (name === "recall") return startStudy(state.round);
+  if (name === "result") return state.revealed ? showResult() : goRecall();
+  if (name === "debrief"){
+    if (state.debriefShown) return setDebrief(false);
+    state.round = "r3"; setSnow(0); showResult(); if (ROUNDS.r3.reveal) revealWords();
+  }
 }
 
 const ALL = ROUNDS.r1.chunks.join("");
@@ -472,27 +509,40 @@ $("#checkBtn").addEventListener("click", showResult);
 $("#nextBtn").addEventListener("click", () => {
   const r = state.round;
   if (ROUNDS[r].reveal && !state.revealed) return revealWords();
-  if (r === "r1") return startStudy("r2");
-  if (r === "r2") return startStudy("r3");
+  if (r === "r1") return showReady("r2");
+  if (r === "r2") return showReady("r3");
   showDebrief();
 });
-document.querySelectorAll("#rail li").forEach(li => li.querySelector("button").addEventListener("click", () => {
+$("#readyBtn").addEventListener("click", () => startStudy(state.round));
+$("#debBtn").addEventListener("click", () => setDebrief(true));
+document.querySelectorAll("#rail li").forEach(li => li.querySelector("button").addEventListener("click", e => {
+  e.currentTarget.blur();
   clearInterval(state.timer);
   setSnow(0);
   const k = li.dataset.k;
   if (k === "intro") { state.round = "r1"; show("intro"); }
   else if (k === "debrief") showDebrief();
-  else startStudy(k);
+  else showReady(k);
 }));
-$("#restart").addEventListener("click", () => { state.scores = {}; state.round = "r1"; show("intro"); });
+$("#restart").addEventListener("click", () => {
+  state.round = "r1"; show("intro");
+});
 
+const FORWARD = ["Enter","ArrowRight","PageDown"," "], BACK = ["ArrowLeft","PageUp"];
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "TEXTAREA" && !(e.key === "Enter" && (e.metaKey || e.ctrlKey))) return;
-  if (e.target.tagName === "INPUT" || (e.target.tagName === "BUTTON" && e.key === "Enter")) return;
-  if (e.key === "Enter" || e.key === "ArrowRight"){
+  const t = e.target, tag = t.tagName;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  // let form controls and focused buttons handle their own keys
+  if (tag === "INPUT" && (t.type === "range" || e.key !== "Enter")) return;
+  if (tag === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
+  if (FORWARD.includes(e.key)){
     const vis = screens.find(s => !s.hidden);
-    const b = vis && vis.querySelector("[data-primary]");
-    if (b){ e.preventDefault(); b.click(); }
+    const b = vis && vis.querySelector("[data-primary]:not([hidden])");
+    e.preventDefault();
+    if (b) b.click();
+  } else if (BACK.includes(e.key)){
+    e.preventDefault();
+    goBack();
   }
 });
 show("intro");
