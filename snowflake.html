@@ -171,7 +171,7 @@ const SAMPLE=[
 ];
 function circ(x,y,r,k){return Array.from({length:k},(_,i)=>[x+r*Math.cos(i/k*TAU),y+r*Math.sin(i/k*TAU)])}
 
-const st={n:6,cuts:SAMPLE.map(p=>p.map(q=>q.slice())),strokes:[],hist:SAMPLE.map(()=>'c'),redo:[],paper:'#ffffff',bg:0,mode:'cut',tool:'free',punch:'circle',psize:0.06,bcolor:'#7cc4e8',bsize:10,mirror:true};
+const st={n:6,cuts:[],strokes:[],hist:[],redo:[],paper:'#ffffff',bg:0,mode:'cut',tool:'free',punch:'circle',psize:0.06,bcolor:'#7cc4e8',bsize:10,mirror:true};
 const saved=window.claude?.hot?.data;
 if(saved&&saved.cuts){Object.assign(st,saved);if(st.mode==='unfold')st.mode='color'}
 window.claude?.hot?.snapshot?.(()=>({n:st.n,cuts:st.cuts,strokes:st.strokes,hist:st.hist,paper:st.paper,bg:st.bg,mode:st.mode,tool:st.tool,punch:st.punch,psize:st.psize,bcolor:st.bcolor,bsize:st.bsize,mirror:st.mirror}));
