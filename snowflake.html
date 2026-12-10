@@ -75,6 +75,10 @@ dialog input[type=text]{width:100%;font:16px Nunito,sans-serif;padding:10px 12px
 dialog .row{justify-content:flex-end}
 #msg{min-height:1.5em;margin-top:10px;font-size:14px;color:var(--frost)}
 [hidden]{display:none!important}
+.three{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.three .btn{padding:0 8px}
+@media(min-width:861px){.wrap{height:100svh;display:flex;flex-direction:column;padding-block:14px 16px}header{margin-bottom:12px;flex:none}.app{flex:1;min-height:340px;align-items:stretch}.stage{height:auto;min-height:0}.panel{overflow-y:auto;min-height:0;align-content:start;gap:14px}.panel .primary{position:sticky;bottom:0;box-shadow:0 -10px 16px 2px #132a42}}
+@media(min-width:861px) and (max-height:760px){.pv canvas{width:80px;height:80px}.pv{grid-template-columns:80px minmax(0,1fr)}.pv p{font-size:13px}.panel{padding:14px}h1 small{display:none}}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.stage{height:62svh;min-height:360px}}
 @media(max-width:600px){.steps button{font-size:13px;padding:6px 10px;min-height:40px}.hint{top:auto;bottom:12px;left:12px;right:12px}.hint .chip{font-size:13px;padding:5px 10px}#count{display:none}.floatbtns{bottom:auto;top:12px;right:12px}}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
@@ -118,8 +122,7 @@ dialog .row{justify-content:flex-end}
         <input type="range" id="psize" min="0.02" max="0.16" step="0.005" value="0.06" aria-label="Punch size">
       </div>
       <div class="pv"><canvas id="mini" width="220" height="220" aria-label="Live preview of the unfolded snowflake"></canvas><p>Live preview. Every cut repeats around the whole flake, mirrored at each fold.</p></div>
-      <div class="two"><button class="btn" id="undo">Undo</button><button class="btn" id="redo">Redo</button></div>
-      <button class="btn" id="fresh">New sheet of paper</button>
+      <div class="three"><button class="btn" id="undo">Undo</button><button class="btn" id="redo">Redo</button><button class="btn" id="fresh">New sheet</button></div>
       <button class="btn primary" id="unfoldBtn">Unfold it</button>
     </aside>
 
@@ -497,7 +500,7 @@ function ui(){
   document.querySelectorAll('#bgs .sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===st.bg));
   $('#punchBox').hidden=st.tool!=='punch';$('#psize').value=st.psize;$('#bsize').value=st.bsize;$('#mirror').checked=st.mirror;
   $('#undo').disabled=$('#undo2').disabled=!st.hist.length;$('#redo').disabled=!st.redo.length;
-  const fb=$('#fresh');fb.textContent=freshArmed?'Tap again to toss this sheet':'New sheet of paper';fb.classList.toggle('warn',freshArmed);fb.disabled=isBlank();
+  const fb=$('#fresh');fb.textContent=freshArmed?'Tap again':'New sheet';fb.classList.toggle('warn',freshArmed);fb.disabled=isBlank();
   $('#hint').hidden=m==='cut';
   $('#hint').textContent=m==='cut'?HINTS[st.tool]:m==='unfold'?'Unfolding…':st.mirror?'Paint on the paper. Strokes repeat on every arm.':'Paint on the paper.';
   $('#count').textContent=m==='cut'?`${st.cuts.length} cut${st.cuts.length===1?'':'s'}`:`${st.strokes.length} stroke${st.strokes.length===1?'':'s'}`;
